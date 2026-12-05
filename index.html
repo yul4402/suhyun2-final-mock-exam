@@ -895,6 +895,9 @@ textarea.essay::placeholder { color: var(--muted); opacity: 0.75; }
     return passageHtml(q.passage) + tableHtml(q.table) + boxHtml(q.box) + figureHtml(q.figure);
   }
 
+  function saTag(t) {
+    return String(t || '').replace(/^서술형\s*·\s*/, '');
+  }
   function guideText(g) {
     return String(g).replace(/^작성\s*조건\s*/, '');
   }
@@ -906,7 +909,7 @@ textarea.essay::placeholder { color: var(--muted); opacity: 0.75; }
   function saHtml(q, i) {
     var val = S.essays[q.id] || '';
     return '<article class="q card" id="q-' + q.id + '">' +
-      '<div class="q-head"><span class="q-no">' + (i + 1) + '</span><span class="q-tag">서술형 · ' + esc(q.tag) + '</span><span class="q-pt">' + q.points + '점</span></div>' +
+      '<div class="q-head"><span class="q-no">' + (i + 1) + '</span><span class="q-tag">서술형 · ' + esc(saTag(q.tag)) + '</span><span class="q-pt">' + q.points + '점</span></div>' +
       mediaHtml(q) +
       '<p class="q-stem">' + stemHtml(q.stem) + '</p>' +
       '<div class="essay-guide"><b>작성 조건</b>' + guideHtml(q.guide) + '</div>' +
@@ -1186,7 +1189,7 @@ textarea.essay::placeholder { color: var(--muted); opacity: 0.75; }
     var suggest = ratio >= 0.75 ? '정답에 가까워 보여요' : ratio >= 0.4 ? '부분점수에 가까워 보여요' : '오답에 가까워 보여요';
     var g = S.grades[q.id];
     return '<div class="card sa-card" id="sa-' + q.id + '">' +
-      '<div class="sa-card-head"><span class="q-no">' + idx + '</span><span class="q-tag">서술형 · ' + esc(q.tag) + '</span><span class="q-pt">' + q.points + '점</span></div>' +
+      '<div class="sa-card-head"><span class="q-no">' + idx + '</span><span class="q-tag">서술형 · ' + esc(saTag(q.tag)) + '</span><span class="q-pt">' + q.points + '점</span></div>' +
       '<p class="sa-q">' + stemHtml(q.stem) + '</p>' +
       '<div class="compare">' +
         '<div class="ansbox mine' + (mine.trim() ? '' : ' empty') + '"><h4>내 답안</h4>' + afterQuizText(mine.trim() ? mine : '작성하지 않음') + '</div>' +
